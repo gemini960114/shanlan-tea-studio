@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" width="640" height="640" role="img" aria-labelledby="beauty-title">
+  <title id="beauty-title">北埔峨眉東方美人五色條索茶乾與赤銅紅茶湯標本圖</title>
+  <defs>
+    <radialGradient id="paperBg3" cx="44%" cy="42%" r="72%">
+      <stop offset="0%" stop-color="#F2ECE0"/>
+      <stop offset="70%" stop-color="#E6DEC8"/>
+      <stop offset="100%" stop-color="#D8CEB6"/>
+    </radialGradient>
+    <radialGradient id="porcelain3" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#FAF7F0"/>
+      <stop offset="74%" stop-color="#EAE3D5"/>
+      <stop offset="100%" stop-color="#CEC3B0"/>
+    </radialGradient>
+    <radialGradient id="liquor3" cx="42%" cy="38%" r="60%">
+      <stop offset="0%" stop-color="#D46E42"/>
+      <stop offset="56%" stop-color="#9E4326"/>
+      <stop offset="100%" stop-color="#6B2714"/>
+    </radialGradient>
+    <filter id="drop3" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+  </defs>
+
+  <rect width="640" height="640" fill="url(#paperBg3)"/>
+
+  <!-- 標本淡格線 -->
+  <g stroke="#6D543D" stroke-opacity="0.13" stroke-width="0.8">
+    <line x1="48" y1="320" x2="592" y2="320" stroke-dasharray="4 6"/>
+    <line x1="320" y1="48" x2="320" y2="592" stroke-dasharray="4 6"/>
+    <circle cx="320" cy="320" r="228" fill="none" stroke-opacity="0.11"/>
+  </g>
+
+  <!-- 投影 -->
+  <ellipse cx="386" cy="280" rx="122" ry="118" fill="#2F241D" opacity="0.14" filter="url(#drop3)"/>
+  <ellipse cx="220" cy="410" rx="134" ry="70" fill="#2F241D" opacity="0.12" filter="url(#drop3)"/>
+
+  <!-- 俯視薄胎白瓷品飲杯（赤銅紅茶湯） -->
+  <g transform="translate(378, 262)">
+    <circle cx="0" cy="0" r="122" fill="url(#porcelain3)" stroke="#A79B8A" stroke-width="1.3"/>
+    <circle cx="0" cy="0" r="110" fill="#F2ECE0" stroke="#D1C7B6" stroke-width="0.9"/>
+    <!-- 寶石般赤銅紅茶湯 -->
+    <circle cx="0" cy="0" r="102" fill="url(#liquor3)"/>
+    <!-- 蜜黃光圈 -->
+    <circle cx="0" cy="0" r="88" fill="none" stroke="#E9A874" stroke-width="1.8" stroke-opacity="0.42"/>
+    <path d="M-64,-34 A72,72 0 0,1 28,-66" fill="none" stroke="#FCE0C4" stroke-width="5" stroke-linecap="round" opacity="0.52"/>
+    <!-- 碗緣細紅映光 -->
+    <path d="M-50,62 A78,78 0 0,0 64,34" fill="none" stroke="#5A1C0C" stroke-width="2" stroke-linecap="round" opacity="0.32"/>
+  </g>
+
+  <!-- 五色條索白毫烏龍乾茶（白毫、暗紅、琥珀、深褐、墨綠） -->
+  <g transform="translate(212, 412)" fill="none" stroke-linecap="round">
+    <!-- 深褐條索 -->
+    <path d="M-128,-12 C-92,-28 -44,-8 -14,18 C12,38 56,42 96,26" stroke="#4D3527" stroke-width="7.5"/>
+    <path d="M-104,40 C-60,26 -24,38 22,52 C58,62 94,48 118,24" stroke="#3F2A1F" stroke-width="6.5"/>
+    <!-- 墨綠條索 -->
+    <path d="M-92,16 C-52,-12 4,-22 46,6 C74,24 102,16 124,-6" stroke="#43523D" stroke-width="6.8"/>
+    <path d="M-62,-34 C-26,-18 16,-40 58,-22" stroke="#495B42" stroke-width="5.6"/>
+    <!-- 赭紅條索（著蜒特徵） -->
+    <path d="M-112,24 C-78,4 -32,8 8,32 C38,48 76,34 108,8" stroke="#8C3D28" stroke-width="6.2"/>
+    <path d="M-76,-16 C-34,-34 14,-14 48,14" stroke="#9B472E" stroke-width="5.4"/>
+    <!-- 琥珀金黃條索 -->
+    <path d="M-84,48 C-42,16 14,16 64,34" stroke="#B68746" stroke-width="5.2"/>
+    <path d="M-38,-22 C4,-4 38,-14 78,4" stroke="#C59652" stroke-width="4.8"/>
+    <!-- 白毫絨芽（銀白微光） -->
+    <path d="M-102,-4 C-86,-16 -64,-12 -52,2" stroke="#ECE6D6" stroke-width="4.6"/>
+    <path d="M-36,12 C-18,-2 4,2 18,16" stroke="#E5DEC8" stroke-width="4.4"/>
+    <path d="M36,6 C52,-6 74,-2 88,10" stroke="#EFE9D9" stroke-width="4.2"/>
+    <path d="M-14,-36 C4,-46 22,-42 32,-32" stroke="#EDE7D8" stroke-width="3.8"/>
+    <!-- 細緻茶毫絨毛 -->
+    <path d="M-18,32 C2,20 22,22 36,34" stroke="#E6DEC8" stroke-width="3.5"/>
+  </g>
+
+  <!-- 丘陵與小綠葉蟬極簡線描意象（左上淡雅留白處） -->
+  <g transform="translate(68, 118)" fill="none" stroke="#6D543D" stroke-opacity="0.34" stroke-width="1">
+    <path d="M0,48 Q42,14 92,34 T178,24"/>
+    <path d="M0,62 Q58,36 108,52 T178,42" stroke-opacity="0.22"/>
+    <!-- 極簡嫩芽著蜒線條 -->
+    <g transform="translate(46, -24) rotate(-20)">
+      <path d="M0,40 Q8,18 6,-12"/>
+      <path d="M6,-8 C-4,-24 -1,-38 8,-44 C15,-34 15,-20 6,-8 Z" fill="#9E4326" fill-opacity="0.16"/>
+      <path d="M5,14 C-16,2 -28,-12 -30,-28 C-12,-24 2,-8 5,14 Z" fill="#4A5C52" fill-opacity="0.14"/>
+    </g>
+  </g>
+
+  <!-- 標本框與刻度 -->
+  <rect x="24" y="24" width="592" height="592" fill="none" stroke="#2F241D" stroke-opacity="0.22" stroke-width="1"/>
+  <g stroke="#2F241D" stroke-opacity="0.35" stroke-width="0.9">
+    <line x1="60" y1="576" x2="180" y2="576"/>
+    <line x1="60" y1="570" x2="60" y2="582"/>
+    <line x1="120" y1="572" x2="120" y2="580"/>
+    <line x1="180" y1="570" x2="180" y2="582"/>
+  </g>
+</svg>

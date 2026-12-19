@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>山嵐茶研所｜台灣風土手工茶帖</title>
+  <meta name="description" content="山嵐茶研所，專注台灣山區單一園風土與老灶竹籠炭焙工序。收錄杉林溪龍鳳峽高冷烏龍、鹿谷凍頂老灶炭焙烏龍與北埔峨眉東方美人。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@400;500;600;700&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳至主要內容</a>
+
+  <!-- 頂部茶帖目錄導覽 -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand-mark" href="#top" aria-label="山嵐茶研所首頁">
+        <span class="brand-seal-mini" aria-hidden="true">嵐</span>
+        <span class="brand-wordmark">山嵐茶研所</span>
+      </a>
+
+      <nav class="site-nav" aria-label="主要導覽">
+        <a href="#story">品牌故事</a>
+        <a href="#teas">三款茶樣</a>
+        <a href="#terroir">產地風土</a>
+        <button type="button" class="nav-order-btn" data-open-order>
+          訂購茶品
+          <span class="cart-badge" id="nav-cart-count" hidden>0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 首屏：開盒直書題字與茶席靜物 -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <!-- 左欄：簡短引言與按鈕 -->
+        <div class="hero-prologue reveal-hero">
+          <p class="hero-season">歲次丙午　冬焙與春摘新錄</p>
+          <p class="hero-lead">
+            循海拔、霧期與火候而作。<br>
+            每一批茶青皆保留單一山頭的氣味與採收日誌，不拼配、不掩飾風土的真實稜角。
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-secondary" href="#teas">瀏覽本季茶樣</a>
+            <button type="button" class="btn btn-primary" data-open-order>直接訂購</button>
+          </div>
+          <dl class="hero-notes">
+            <div>
+              <dt>海拔範圍</dt>
+              <dd>350 公尺至 1,680 公尺</dd>
+            </div>
+            <div>
+              <dt>烘焙工法</dt>
+              <dd>日光萎凋、手工揉捻、竹籠龍眼木炭焙</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- 中欄：直書品牌題字與朱泥方章 -->
+        <div class="hero-title-col reveal-hero reveal-hero-delay-1">
+          <div class="vertical-title-frame">
+            <h1 id="hero-title" class="vertical-title">山嵐茶研所</h1>
+            <div class="seal-stamp" aria-hidden="true">
+              <span>山嵐</span>
+              <span>茶研</span>
+            </div>
+          </div>
+          <p class="hero-colophon">
+            台灣風土手工茶誌<br>
+            南投鹿谷　焙茶本廠
+          </p>
+        </div>
+
+        <!-- 右欄：茶席靜物影像框 -->
+        <figure class="hero-figure reveal-hero reveal-hero-delay-2">
+          <div class="specimen-frame">
+            <span class="corner-mark tl" aria-hidden="true"></span>
+            <span class="corner-mark tr" aria-hidden="true"></span>
+            <span class="corner-mark bl" aria-hidden="true"></span>
+            <span class="corner-mark br" aria-hidden="true"></span>
+            <img
+              src="assets/hero-tea-table.svg"
+              alt="深色老檜木茶桌上置有手拉坯陶壺、淺陶茶杯與盛裝烏龍茶葉的竹盤，晨光斜照之茶帖插畫"
+              width="960"
+              height="600"
+            >
+          </div>
+          <figcaption>鹿谷審茶室晨光，當季試焙紀錄。</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 品牌故事：製茶師手記與四道工序 -->
+    <section id="story" class="section story-section" aria-labelledby="story-heading">
+      <div class="container">
+        <div class="section-heading-row">
+          <h2 id="story-heading" class="section-title">製茶師手記</h2>
+          <p class="section-note">自一九九八年起，與三座茶山茶農契作守候。</p>
+        </div>
+
+        <div class="story-grid">
+          <aside class="story-quote-col">
+            <blockquote class="artisan-quote">
+              好茶不需要繁複的說詞，只要給它對的霧氣、足時的靜置，以及耐著性子守到天亮的炭火。
+            </blockquote>
+            <p class="quote-attrib">林維安，焙茶師暨茶研所主持</p>
+            <div class="folio-rule" aria-hidden="true"></div>
+            <p class="folio-meta">
+              鹿谷鳳凰村起家<br>
+              每年僅收錄春、夏、冬三季共六批限量茶號
+            </p>
+          </aside>
+
+          <div class="story-body-col">
+            <p>
+              山嵐茶研所並不追求產量。我們每年在採茶季前走訪南投鹿谷、竹山杉林溪與新竹北埔峨眉，依當年的雨量、日夜溫差與霧氣停駐時數，決定每一片茶園的開採日。同一座山頭的向陽坡與背風谷，我們也分批入籠、獨立編號。
+            </p>
+            <p>
+              在快速烘乾取代人工翻攪的年代，我們仍保留老茶廠的竹篩與磚砌炭灶。從正午的日光萎凋到深夜的浪菁走水，茶葉香氣的轉化靠的是雙手觸摸葉緣柔軟度與聞辨青味退去的時機。這樣的茶湯不會在第一泡就急於張揚，而是從第二、三泡起層層展開山林冷韻與烘焙甘醇。
+            </p>
+            <p>
+              每一罐封裝前，我們會將當批的茶湯色譜、發酵程度、焙火時數與建議沖泡水溫印於棉紙茶帖。希望無論是獨自安靜品飲，或與親友圍坐對談，都能準確讀懂這杯茶來自哪一片雲霧。
+            </p>
+          </div>
+        </div>
+
+        <!-- 四道真實製茶順序 -->
+        <div class="process-strip" aria-label="手工製茶四道工序">
+          <div class="process-header">
+            <h3 class="subsection-title">四道工序</h3>
+          </div>
+          <ol class="process-list">
+            <li class="process-item">
+              <span class="process-num" aria-hidden="true">壹</span>
+              <h4 class="process-name">清晨手採</h4>
+              <p class="process-desc">待露水收乾後一心二葉或三葉手摘，依山坡日照分簍，避免葉緣擠壓悶熱。</p>
+            </li>
+            <li class="process-item">
+              <span class="process-num" aria-hidden="true">貳</span>
+              <h4 class="process-name">日光萎凋</h4>
+              <p class="process-desc">薄攤於竹篾篩上，借山風與柔和陽光帶走多餘水分，靜置室內慢速浪菁走水。</p>
+            </li>
+            <li class="process-item">
+              <span class="process-num" aria-hidden="true">參</span>
+              <h4 class="process-name">手工揉捻</h4>
+              <p class="process-desc">炒菁後反覆包布團揉或輕捻成索，鎖住葉肉內含的果膠質與自然山頭甜韻。</p>
+            </li>
+            <li class="process-item">
+              <span class="process-num" aria-hidden="true">肆</span>
+              <h4 class="process-name">竹籠炭焙</h4>
+              <p class="process-desc">覆灰控溫以龍眼木炭文火慢焙，依茶性分二至三次復焙，去菁轉熟、耐存愈醇。</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 三款茶樣冊 -->
+    <section id="teas" class="section teas-section" aria-labelledby="teas-heading">
+      <div class="container">
+        <div class="section-heading-row">
+          <h2 id="teas-heading" class="section-title">本季三款茶樣</h2>
+          <p class="section-note">單一山園採收，封存鋁袋並附棉紙茶帖與手工木盒。</p>
+        </div>
+
+        <div class="ledger-list">
+          <!-- 茶款一：杉林溪龍鳳峽高冷烏龍 -->
+          <article class="tea-specimen" id="tea-shanlinxi" data-tea-id="shanlinxi">
+            <div class="specimen-media">
+              <div class="specimen-frame">
+                <span class="corner-mark tl" aria-hidden="true"></span>
+                <span class="corner-mark br" aria-hidden="true"></span>
+                <img
+                  src="assets/tea-shanlinxi.svg"
+                  alt="杉林溪龍鳳峽高冷烏龍球狀茶乾與清透金綠茶湯標本圖"
+                  width="640"
+                  height="640"
+                >
+              </div>
+              <span class="batch-seal" aria-hidden="true">春摘　拾貳號</span>
+            </div>
+
+            <div class="specimen-content">
+              <div class="specimen-top">
+                <div>
+                  <p class="tea-origin">南投竹山，海拔 1,680 公尺</p>
+                  <h3 class="tea-title">杉林溪龍鳳峽高冷烏龍</h3>
+                </div>
+                <div class="tea-price-block">
+                  <span class="tea-price">NT$ 1,280</span>
+                  <span class="tea-weight">淨重 150 g</span>
+                </div>
+              </div>
+
+              <p class="tea-desc">
+                終年雲霧盤據的杉林高谷，葉肉肥厚、苦澀物質低。採輕發酵、微烘保留原始清氣，入口先浮現冷杉與嫩蘭芬芳，咽下後口腔留有綿長甘甜與山泉般的清冽感。
+              </p>
+
+              <div class="specimen-specs">
+                <div class="liquor-swatch-box">
+                  <span class="swatch-label">茶湯色票</span>
+                  <div class="swatch-row">
+                    <span class="swatch-chip" style="background-color: #C7C46A;" aria-hidden="true"></span>
+                    <span class="swatch-name">淡金綠</span>
+                  </div>
+                </div>
+
+                <div class="gauge-group">
+                  <div class="gauge-row">
+                    <span class="gauge-label">發酵度</span>
+                    <div class="gauge-bars" role="img" aria-label="發酵度五分之二">
+                      <span class="tick is-on"></span>
+                      <span class="tick is-on"></span>
+                      <span class="tick"></span>
+                      <span class="tick"></span>
+                      <span class="tick"></span>
+                    </div>
+                    <span class="gauge-value">輕（25%）</span>
+                  </div>
+                  <div class="gauge-row">
+                    <span class="gauge-label">焙火度</span>
+                    <div class="gauge-bars" role="img" aria-label="焙火度五分之一">
+                      <span class="tick is-on"></span>
+                      <span class="tick"></span>
+                      <span class="tick"></span>
+                      <span class="tick"></span>
+                      <span class="tick"></span>
+                    </div>
+                    <span class="gauge-value">微烘</span>
+                  </div>
+                </div>
+              </div>
+
+              <dl class="brew-guide">
+                <div>
+                  <dt>水溫</dt>
+                  <dd>95°C</dd>
+                </div>
+                <div>
+                  <dt>茶量</dt>
+                  <dd>7 g / 180 ml</dd>
+                </div>
+                <div>
+                  <dt>首泡</dt>
+                  <dd>55 秒</dd>
+                </div>
+                <div>
+                  <dt>風味筆記</dt>
+                  <dd>冷杉、白玉蘭、梨汁清甜</dd>
+                </div>
+              </dl>
+
+              <div class="specimen-actions">
+                <button type="button" class="btn btn-primary" data-add-tea="shanlinxi">訂購此款</button>
+                <a class="text-link" href="#terroir" data-focus-region="shanlinxi">查看產地風土</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 茶款二：鹿谷凍頂老灶炭焙烏龍 -->
+          <article class="tea-specimen" id="tea-dongding" data-tea-id="dongding">
+            <div class="specimen-media">
+              <div class="specimen-frame">
+                <span class="corner-mark tl" aria-hidden="true"></span>
+                <span class="corner-mark br" aria-hidden="true"></span>
+                <img
+                  src="assets/tea-dongding.svg"
+                  alt="鹿谷凍頂老灶炭焙烏龍深褐茶乾與溫潤琥珀茶湯標本圖"
+                  width="640"
+                  height="640"
+                >
+              </div>
+              <span class="batch-seal" aria-hidden="true">冬焙　肆拾捌</span>
+            </div>
+
+            <div class="specimen-content">
+              <div class="specimen-top">
+                <div>
+                  <p class="tea-origin">南投鹿谷，海拔 750 公尺</p>
+                  <h3 class="tea-title">鹿谷凍頂老灶炭焙烏龍</h3>
+                </div>
+                <div class="tea-price-block">
+                  <span class="tea-price">NT$ 1,420</span>
+                  <span class="tea-weight">淨重 150 g</span>
+                </div>
+              </div>
+
+              <p class="tea-desc">
+                依循凍頂中發酵正統工法，歷經三回、合計三十六小時的龍眼木炭文火慢焙。茶湯澄澈琥珀，散發烘烤堅果、桂圓乾與淡淡焦糖木質香，喉韻厚實沉穩，特別適合秋涼或飯後細品。
+              </p>
+
+              <div class="specimen-specs">
+                <div class="liquor-swatch-box">
+                  <span class="swatch-label">茶湯色票</span>
+                  <div class="swatch-row">
+                    <span class="swatch-chip" style="background-color: #B3722B;" aria-hidden="true"></span>
+                    <span class="swatch-name">澄琥珀</span>
+                  </div>
+                </div>
+
+                <div class="gauge-group">
+                  <div class="gauge-row">
+                    <span class="gauge-label">發酵度</span>
+                    <div class="gauge-bars" role="img" aria-label="發酵度五分之三">
+                      <span class="tick is-on"></span>
+                      <span class="tick is-on"></span>
+                      <span class="tick is-on"></span>
+                      <span class="tick"></span>
+                      <span class="tick"></span>
+                    </div>
+                    <span class="gauge-value">中（45%）</span>
+                  </div>
+                  <div class="gauge-row">
+                    <span class="gauge-label">焙火度</span>
+                    <div class="gauge-bars" role="img" aria-label="焙火度五分之四">
+                      <span class="tick is-on"></span>
+                      <span class="tick is-on"></span>
+                      <span class="tick is-on"></span>
+                      <span class="tick is-on"></span>
+                      <span class="tick"></span>
+                    </div>
+                    <span class="gauge-value">中重炭焙</span>
+                  </div>
+                </div>
+              </div>
+
+              <dl class="brew-guide">
+                <div>
+                  <dt>水溫</dt>
+                  <dd>98°C</dd>
+                </div>
+                <div>
+                  <dt>茶量</dt>
+                  <dd>8 g / 180 ml</dd>
+                </div>
+                <div>
+                  <dt>首泡</dt>
+                  <dd>50 秒</dd>
+                </div>
+                <div>
+                  <dt>風味筆記</dt>
+                  <dd>桂圓乾、烘焙榛果、木質炭香</dd>
+                </div>
+              </dl>
+
+              <div class="specimen-actions">
+                <button type="button" class="btn btn-primary" data-add-tea="dongding">訂購此款</button>
+                <a class="text-link" href="#terroir" data-focus-region="dongding">查看產地風土</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 茶款三：北埔峨眉東方美人 -->
+          <article class="tea-specimen" id="tea-oriental-beauty" data-tea-id="oriental-beauty">
+            <div class="specimen-media">
+              <div class="specimen-frame">
+                <span class="corner-mark tl" aria-hidden="true"></span>
+                <span class="corner-mark br" aria-hidden="true"></span>
+                <img
+                  src="assets/tea-oriental-beauty.svg"
+                  alt="北埔峨眉東方美人五色條索茶乾與紅銅琥珀茶湯標本圖"
+                  width="640"
+                  height="640"
+                >
+              </div>
+              <span class="batch-seal" aria-hidden="true">芒種　零玖號</span>
+            </div>
+
+            <div class="specimen-content">
+              <div class="specimen-top">
+                <div>
+                  <p class="tea-origin">新竹北埔、峨眉，海拔 350 公尺</p>
+                  <h3 class="tea-title">北埔峨眉東方美人</h3>
+                </div>
+                <div class="tea-price-block">
+                  <span class="tea-price">NT$ 1,680</span>
+                  <span class="tea-weight">淨重 75 g</span>
+                </div>
+              </div>
+
+              <p class="tea-desc">
+                每年芒種前後仰賴無農藥丘陵茶園的小綠葉蟬自然著蜒。茶乾呈現白、黃、褐、紅、綠五色交織與豐盈毫芽，沖泡後展現熟透水蜜桃、龍眼花蜜與優雅紅玉果香，柔潤細膩毫無澀口。
+              </p>
+
+              <div class="specimen-specs">
+                <div class="liquor-swatch-box">
+                  <span class="swatch-label">茶湯色票</span>
+                  <div class="swatch-row">
+                    <span class="swatch-chip" style="background-color: #9E4326;" aria-hidden="true"></span>
+                    <span class="swatch-name">赤銅紅</span>
+                  </div>
+                </div>
+
+                <div class="gauge-group">
+                  <div class="gauge-row">
+                    <span class="gauge-label">發酵度</span>
+                    <div class="gauge-bars" role="img" aria-label="發酵度五分之四">
+                      <span class="tick is-on"></span>
+                      <span class="tick is-on"></span>
+                      <span class="tick is-on"></span>
+                      <span class="tick is-on"></span>
+                      <span class="tick"></span>
+                    </div>
+                    <span class="gauge-value">重（70%）</span>
+                  </div>
+                  <div class="gauge-row">
+                    <span class="gauge-label">焙火度</span>
+                    <div class="gauge-bars" role="img" aria-label="焙火度五分之一">
+                      <span class="tick is-on"></span>
+                      <span class="tick"></span>
+                      <span class="tick"></span>
+                      <span class="tick"></span>
+                      <span class="tick"></span>
+                    </div>
+                    <span class="gauge-value">輕走水</span>
+                  </div>
+                </div>
+              </div>
+
+              <dl class="brew-guide">
+                <div>
+                  <dt>水溫</dt>
+                  <dd>88°C</dd>
+                </div>
+                <div>
+                  <dt>茶量</dt>
+                  <dd>5 g / 180 ml</dd>
+                </div>
+                <div>
+                  <dt>首泡</dt>
+                  <dd>40 秒</dd>
+                </div>
+                <div>
+                  <dt>風味筆記</dt>
+                  <dd>熟成水蜜桃、龍眼花蜜、麝香葡萄</dd>
+                </div>
+              </dl>
+
+              <div class="specimen-actions">
+                <button type="button" class="btn btn-primary" data-add-tea="oriental-beauty">訂購此款</button>
+                <a class="text-link" href="#terroir" data-focus-region="oriental-beauty">查看產地風土</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 產地風土圖：古輿圖感台灣 SVG 與互動茶帖 -->
+    <section id="terroir" class="section terroir-section" aria-labelledby="terroir-heading">
+      <div class="container">
+        <div class="section-heading-row">
+          <h2 id="terroir-heading" class="section-title">產地風土圖</h2>
+          <p class="section-note">點選地圖上三處茶山座標，查閱土壤、海拔與雲霧紀要。</p>
+        </div>
+
+        <div class="terroir-layout">
+          <!-- 左：古地圖感台灣 SVG -->
+          <div class="atlas-frame">
+            <div class="atlas-inner">
+              <div class="atlas-caption-top">
+                <span>台灣本島茶區略圖</span>
+                <span>北緯 21.8°–25.3°</span>
+              </div>
+
+              <svg
+                class="taiwan-map"
+                viewBox="0 0 380 520"
+                role="group"
+                aria-label="台灣三大茶區互動地圖：新竹北埔峨眉、南投鹿谷凍頂山、南投竹山杉林溪龍鳳峽"
+              >
+                <defs>
+                  <!-- 細斜線紋理用於海域背景 -->
+                  <pattern id="seaHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+                    <line x1="0" y1="0" x2="0" y2="8" stroke="#4A5C52" stroke-width="0.6" stroke-opacity="0.14"/>
+                  </pattern>
+                </defs>
+
+                <!-- 經緯度細格線 -->
+                <g class="map-graticule" stroke="#4A5C52" stroke-opacity="0.16" stroke-width="0.7" stroke-dasharray="3 4">
+                  <line x1="20" y1="88" x2="360" y2="88"/>
+                  <line x1="20" y1="186" x2="360" y2="186"/>
+                  <line x1="20" y1="284" x2="360" y2="284"/>
+                  <line x1="20" y1="382" x2="360" y2="382"/>
+                  <line x1="120" y1="24" x2="120" y2="496"/>
+                  <line x1="220" y1="24" x2="220" y2="496"/>
+                  <line x1="310" y1="24" x2="310" y2="496"/>
+                </g>
+
+                <!-- 經緯度標示 -->
+                <g class="map-axis-labels" fill="#6D543D" font-size="9.5">
+                  <text x="322" y="84">25°N</text>
+                  <text x="322" y="182">24°N</text>
+                  <text x="322" y="280">23°N</text>
+                  <text x="322" y="378">22°N</text>
+                  <text x="108" y="492">120°E</text>
+                  <text x="206" y="492">121°E</text>
+                </g>
+
+                <!-- 指北針裝飾 -->
+                <g class="map-compass" transform="translate(324, 52)">
+                  <line x1="0" y1="-16" x2="0" y2="16" stroke="#4A5C52" stroke-width="1"/>
+                  <line x1="-10" y1="0" x2="10" y2="0" stroke="#4A5C52" stroke-width="0.8"/>
+                  <polygon points="0,-16 -4,-4 0,-7 4,-4" fill="#4A5C52"/>
+                  <text x="0" y="-21" text-anchor="middle" fill="#2F241D" font-size="10">北</text>
+                </g>
+
+                <!-- 海岸外暈線 -->
+                <path
+                  class="island-halo"
+                  d="M242,48 C258,52 276,62 292,76 C302,86 300,98 292,114 C284,132 276,158 265,190 C254,226 242,272 228,318 C216,356 196,386 184,416 C176,438 175,462 167,472 C158,478 148,472 142,458 C134,438 128,414 114,394 C98,372 80,348 73,318 C67,292 78,266 86,236 C96,204 112,178 134,152 C152,130 168,108 188,88 C206,70 224,48 242,48 Z"
+                  fill="url(#seaHatch)"
+                  stroke="#4A5C52"
+                  stroke-width="0.7"
+                  stroke-opacity="0.35"
+                />
+
+                <!-- 台灣本島輪廓 -->
+                <path
+                  class="island-land"
+                  d="M242,54 C256,58 274,66 286,78 C295,87 293,97 286,112 C278,128 270,152 259,186 C248,220 236,268 222,314 C210,352 190,382 178,412 C170,434 169,456 163,465 C156,471 149,465 145,452 C138,434 132,410 118,390 C102,368 85,344 79,316 C73,292 84,268 92,238 C102,208 118,182 138,158 C156,136 172,114 192,94 C208,76 226,54 242,54 Z"
+                  fill="#DED8C5"
+                  stroke="#4A5C52"
+                  stroke-width="1.5"
+                />
+
+                <!-- 山脈等高線與中央山脈脊線 -->
+                <g class="mountain-contours" fill="none" stroke="#4A5C52" stroke-linecap="round">
+                  <!-- 外層山系輪廓 -->
+                  <path d="M246,84 C236,120 222,162 208,214 C194,268 184,322 170,382" stroke-width="1" stroke-opacity="0.45"/>
+                  <path d="M262,92 C246,136 232,188 214,248 C198,302 184,352 172,406 C158,396 154,368 158,334 C162,288 172,236 190,186 C206,142 224,104 248,78 Z" fill="#4A5C52" fill-opacity="0.12" stroke-width="0.9" stroke-opacity="0.5"/>
+                  <!-- 內層脊線等高線 -->
+                  <path d="M244,116 C230,152 216,196 202,248 C190,294 182,334 172,366 C165,348 166,314 174,274 C182,230 198,182 222,134 Z" fill="#4A5C52" fill-opacity="0.14" stroke-width="0.8" stroke-opacity="0.55"/>
+                  <!-- 雪山山脈支線 -->
+                  <path d="M236,108 C222,124 206,144 192,166" stroke-width="0.9" stroke-opacity="0.45" stroke-dasharray="2 3"/>
+                  <!-- 濁水溪意象細線 -->
+                  <path d="M188,242 C166,248 144,248 118,244 C104,242 94,240 86,238" stroke-width="0.9" stroke-opacity="0.4"/>
+                  <!-- 阿里山脈與玉山山塊 -->
+                  <ellipse cx="182" cy="284" rx="14" ry="26" transform="rotate(14 182 284)" fill="#4A5C52" fill-opacity="0.12" stroke-width="0.8" stroke-opacity="0.5"/>
+                </g>
+
+                <!-- 海域名稱 -->
+                <text x="48" y="346" fill="#4A5C52" fill-opacity="0.55" font-size="11" letter-spacing="0.25em" transform="rotate(-90 48 346)">台灣海峽</text>
+                <text x="292" y="318" fill="#4A5C52" fill-opacity="0.55" font-size="11" letter-spacing="0.25em" transform="rotate(75 292 318)">太平洋</text>
+
+                <!-- 指示線（靜態定位，搭配點擊按鈕） -->
+                <g class="pin-leaders" stroke="#6D543D" stroke-width="0.9" stroke-dasharray="2 2">
+                  <line x1="186" y1="128" x2="114" y2="112"/>
+                  <line x1="152" y1="234" x2="96" y2="214"/>
+                  <line x1="164" y1="262" x2="96" y2="294"/>
+                </g>
+
+                <!-- 可互動產區標記：北埔・峨眉 -->
+                <g
+                  class="map-pin"
+                  data-region="oriental-beauty"
+                  role="button"
+                  tabindex="0"
+                  aria-label="北埔峨眉，新竹東方美人產區"
+                  aria-pressed="false"
+                >
+                  <circle class="pin-hit" cx="186" cy="128" r="20" fill="transparent"/>
+                  <circle class="pin-ring" cx="186" cy="128" r="11"/>
+                  <circle class="pin-core" cx="186" cy="128" r="4.5"/>
+                  <text class="pin-label" x="28" y="108">北埔・峨眉</text>
+                  <text class="pin-sub" x="28" y="122">350 m</text>
+                </g>
+
+                <!-- 可互動產區標記：鹿谷・凍頂山 -->
+                <g
+                  class="map-pin"
+                  data-region="dongding"
+                  role="button"
+                  tabindex="0"
+                  aria-label="鹿谷凍頂山，南投炭焙烏龍產區"
+                  aria-pressed="false"
+                >
+                  <circle class="pin-hit" cx="152" cy="234" r="20" fill="transparent"/>
+                  <circle class="pin-ring" cx="152" cy="234" r="11"/>
+                  <circle class="pin-core" cx="152" cy="234" r="4.5"/>
+                  <text class="pin-label" x="28" y="210">鹿谷凍頂山</text>
+                  <text class="pin-sub" x="28" y="224">750 m</text>
+                </g>
+
+                <!-- 可互動產區標記：杉林溪・龍鳳峽 -->
+                <g
+                  class="map-pin is-active"
+                  data-region="shanlinxi"
+                  role="button"
+                  tabindex="0"
+                  aria-label="杉林溪龍鳳峽，南投高冷烏龍產區"
+                  aria-pressed="true"
+                >
+                  <circle class="pin-hit" cx="164" cy="262" r="20" fill="transparent"/>
+                  <circle class="pin-ring" cx="164" cy="262" r="11"/>
+                  <circle class="pin-core" cx="164" cy="262" r="4.5"/>
+                  <text class="pin-label" x="28" y="290">杉林溪龍鳳峽</text>
+                  <text class="pin-sub" x="28" y="304">1,680 m</text>
+                </g>
+              </svg>
+
+              <p class="atlas-footnote">座標僅示意主要契作山園位置，比例非精確軍用地形圖。</p>
+            </div>
+          </div>
+
+          <!-- 右：山頭履歷茶帖面板 -->
+          <div class="region-dossier">
+            <div class="region-tabs" role="tablist" aria-label="切換茶區風土資料">
+              <button type="button" class="region-tab is-active" role="tab" aria-selected="true" data-region-tab="shanlinxi">杉林溪龍鳳峽</button>
+              <button type="button" class="region-tab" role="tab" aria-selected="false" data-region-tab="dongding">鹿谷凍頂山</button>
+              <button type="button" class="region-tab" role="tab" aria-selected="false" data-region-tab="oriental-beauty">北埔・峨眉</button>
+            </div>
+
+            <div class="dossier-card" id="region-panel" role="tabpanel" aria-live="polite">
+              <div class="dossier-head">
+                <div>
+                  <p class="dossier-county" id="dossier-county">南投縣竹山鎮</p>
+                  <h3 class="dossier-title" id="dossier-title">杉林溪龍鳳峽</h3>
+                </div>
+                <span class="dossier-elev" id="dossier-elev">1,680 m</span>
+              </div>
+
+              <p class="dossier-desc" id="dossier-desc">
+                位於竹山溪頭以上的高山峽谷，四周孟宗竹林與原始杉林環抱。午後濃霧自谷底湧升，日照短而溫潤，使茶芽蓄積豐厚果膠與胺基酸，造就清冽持久的山頭氣。
+              </p>
+
+              <dl class="dossier-facts">
+                <div>
+                  <dt>土壤質地</dt>
+                  <dd id="dossier-soil">頁岩風化腐植黑土，排水通透</dd>
+                </div>
+                <div>
+                  <dt>雲霧日數</dt>
+                  <dd id="dossier-mist">年均約 240 日以上</dd>
+                </div>
+                <div>
+                  <dt>主要採季</dt>
+                  <dd id="dossier-harvest">四月下旬春摘、十月下旬冬摘</dd>
+                </div>
+                <div>
+                  <dt>契作茶園</dt>
+                  <dd id="dossier-garden">向陽谷單一茶區 1.8 公頃</dd>
+                </div>
+              </dl>
+
+              <div class="dossier-pairing">
+                <div>
+                  <span class="pairing-label">對應茶款</span>
+                  <p class="pairing-name" id="dossier-tea-name">杉林溪龍鳳峽高冷烏龍</p>
+                </div>
+                <button type="button" class="btn btn-primary" id="dossier-order-btn" data-add-tea="shanlinxi">訂購此區茶品</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 深褐壓底：三山品茗組與訂購收尾 -->
+    <section id="order" class="section closing-section" aria-labelledby="closing-heading">
+      <div class="container closing-grid">
+        <div class="closing-copy">
+          <h2 id="closing-heading" class="closing-title">三山品茗組，一次讀懂台灣三種高度</h2>
+          <p class="closing-desc">
+            初次造訪山嵐茶研所，建議自三山品茗組開始。內含本季三款茶品各 30 g 密封小罐、三張獨立棉紙茶帖與手工沖泡量匙，方便您在家中對比輕發酵清韻、老灶炭焙厚韻與著蜒蜜香的層次差異。
+          </p>
+          <div class="closing-price-row">
+            <span class="closing-price">NT$ 1,350</span>
+            <span class="closing-meta">30 g × 3 罐，含木盒與免運配送</span>
+          </div>
+        </div>
+
+        <div class="closing-action-box">
+          <p class="closing-box-note">當季茶批皆限量烘焙，售完須待下季開採。</p>
+          <button type="button" class="btn btn-seal-light" data-add-tea="sampler">加入三山品茗組並訂購</button>
+          <button type="button" class="btn btn-ghost-light" data-open-order>檢視訂購清單</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 頁尾 -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-seal-mini" aria-hidden="true">嵐</span>
+        <div>
+          <p class="footer-name">山嵐茶研所</p>
+          <p class="footer-address">南投縣鹿谷鄉鳳凰村（預約制審茶室）</p>
+        </div>
+      </div>
+      <div class="footer-meta">
+        <p>客服信箱：<a href="mailto:service@shanlan-tea.tw">service@shanlan-tea.tw</a></p>
+        <p>本頁面為品牌展示範例，訂購流程僅做前端模擬。</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 側滑訂購抽屜 -->
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside
+    class="order-drawer"
+    id="order-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="drawer-title"
+    hidden
+  >
+    <div class="drawer-header">
+      <h2 id="drawer-title" class="drawer-title">訂購茶帖</h2>
+      <button type="button" class="drawer-close" id="drawer-close" aria-label="關閉訂購視窗">關閉</button>
+    </div>
+
+    <div class="drawer-body" id="drawer-form-view">
+      <p class="drawer-intro">調整欲訂購數量，確認收件資訊後送出（前端展示，不會實際扣款）。</p>
+
+      <ul class="order-items" id="order-items"></ul>
+
+      <div class="order-summary">
+        <div class="summary-row">
+          <span>運費</span>
+          <span id="summary-shipping">免運</span>
+        </div>
+        <div class="summary-row summary-total">
+          <span>合計</span>
+          <span id="summary-total">NT$ 0</span>
+        </div>
+      </div>
+
+      <form id="order-form" class="order-form" novalidate>
+        <div class="form-field">
+          <label for="customer-name">收件人姓名</label>
+          <input type="text" id="customer-name" name="name" autocomplete="name" placeholder="例如：陳文華" required>
+        </div>
+        <div class="form-field">
+          <label for="customer-phone">聯絡電話</label>
+          <input type="tel" id="customer-phone" name="phone" autocomplete="tel" placeholder="例如：0912-345-678" required>
+        </div>
+        <div class="form-field">
+          <label for="customer-address">寄送地址</label>
+          <input type="text" id="customer-address" name="address" autocomplete="street-address" placeholder="縣市、區域與門牌地址" required>
+        </div>
+        <div class="form-field">
+          <label for="customer-note">備註（選填）</label>
+          <textarea id="customer-note" name="note" rows="2" placeholder="如送禮賀卡、期望配送時段"></textarea>
+        </div>
+        <p class="form-error" id="form-error" role="alert" hidden></p>
+        <button type="submit" class="btn btn-primary btn-full">確認送出訂購單</button>
+      </form>
+    </div>
+
+    <div class="drawer-body drawer-confirm" id="drawer-confirm-view" hidden>
+      <div class="confirm-seal" aria-hidden="true">已收</div>
+      <h3 class="confirm-title">訂購單已建立</h3>
+      <p class="confirm-copy" id="confirm-copy"></p>
+      <div class="confirm-receipt" id="confirm-receipt"></div>
+      <p class="confirm-disclaimer">此為前端互動展示，並未實際傳送個人資料或進行付款。</p>
+      <button type="button" class="btn btn-secondary btn-full" id="confirm-done-btn">返回茶帖首頁</button>
+    </div>
+  </aside>
+
+  <script src="app.js"></script>
+</body>
+</html>

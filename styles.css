@@ -1,0 +1,1589 @@
+/* ----------------------------------------------------------------
+   山嵐茶研所｜【窯火茶帖】東方古籍與標本誌風
+   核心色票：
+   --paper        #E6DEC8  竹篾紙底
+   --paper-light  #EFE9D9  茶樣淺面
+   --ink          #2F241D  茶倉深褐
+   --tea-umber    #6D543D  烏龍湯色
+   --valley-sage  #4A5C52  凍頂青灰（地圖專用）
+   --seal-red     #8E352A  印泥暗朱（職章與訂購）
+   ---------------------------------------------------------------- */
+
+:root {
+  --paper: #E6DEC8;
+  --paper-light: #EFE9D9;
+  --paper-deep: #DDD4BA;
+  --ink: #2F241D;
+  --tea-umber: #6D543D;
+  --rule: rgba(47, 36, 29, 0.22);
+  --rule-soft: rgba(47, 36, 29, 0.12);
+  --valley-sage: #4A5C52;
+  --seal-red: #8E352A;
+  --seal-red-hover: #732920;
+
+  --font-display: "Shippori Mincho", "Noto Serif TC", "PMingLiU", serif;
+  --font-body: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+
+  --container-max: 1180px;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--paper);
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.85;
+  background-color: var(--paper);
+  /* 極淡竹纖維紙感紋理 */
+  background-image:
+    radial-gradient(rgba(47, 36, 29, 0.03) 1px, transparent 0),
+    radial-gradient(rgba(109, 84, 61, 0.025) 1px, transparent 0);
+  background-size: 26px 26px, 41px 41px;
+  background-position: 0 0, 13px 17px;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+/* 可視焦點 */
+:focus-visible {
+  outline: 2px solid var(--seal-red);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--ink);
+  color: var(--paper-light);
+  padding: 0.75rem 1.25rem;
+  z-index: 200;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+}
+
+.container {
+  width: min(100% - var(--gutter) * 2, var(--container-max));
+  margin-inline: auto;
+}
+
+/* ----------------------------------------------------------------
+   按鈕系統（克制方角，呼應木印與紙帖）
+   ---------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.72rem 1.45rem;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.btn-primary {
+  background-color: var(--seal-red);
+  color: var(--paper-light);
+  border-color: var(--seal-red);
+}
+
+.btn-primary:hover {
+  background-color: var(--seal-red-hover);
+  border-color: var(--seal-red-hover);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+.btn-secondary:hover {
+  background-color: rgba(47, 36, 29, 0.07);
+}
+
+.btn-seal-light {
+  background-color: var(--seal-red);
+  color: var(--paper-light);
+  border-color: var(--seal-red);
+}
+
+.btn-seal-light:hover {
+  background-color: #a44135;
+  border-color: #a44135;
+}
+
+.btn-ghost-light {
+  background-color: transparent;
+  color: var(--paper);
+  border-color: rgba(230, 222, 200, 0.48);
+}
+
+.btn-ghost-light:hover {
+  border-color: var(--paper);
+  background-color: rgba(230, 222, 200, 0.1);
+}
+
+.btn-full {
+  width: 100%;
+}
+
+.text-link {
+  font-size: 0.94rem;
+  color: var(--tea-umber);
+  text-decoration: none;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 2px;
+  transition: color 180ms ease, border-color 180ms ease;
+}
+
+.text-link:hover {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+/* ----------------------------------------------------------------
+   頁首導覽
+   ---------------------------------------------------------------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background-color: rgba(230, 222, 200, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--rule);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 68px;
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.brand-seal-mini {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--seal-red);
+  color: var(--seal-red);
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1;
+  border-radius: 2px;
+}
+
+.brand-wordmark {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.85rem, 2.4vw, 2rem);
+}
+
+.site-nav a {
+  font-size: 0.94rem;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  color: var(--ink);
+  white-space: nowrap;
+  padding-block: 0.25rem;
+  border-bottom: 1px solid transparent;
+  transition: border-color 180ms ease;
+}
+
+.site-nav a:hover {
+  border-bottom-color: var(--ink);
+}
+
+.nav-order-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: transparent;
+  border: 1px solid var(--seal-red);
+  color: var(--seal-red);
+  padding: 0.4rem 0.95rem;
+  border-radius: 2px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.nav-order-btn:hover {
+  background-color: var(--seal-red);
+  color: var(--paper-light);
+}
+
+.cart-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 19px;
+  height: 19px;
+  padding-inline: 5px;
+  border-radius: 999px;
+  background-color: var(--seal-red);
+  color: var(--paper-light);
+  font-size: 0.72rem;
+  line-height: 1;
+}
+
+.nav-order-btn:hover .cart-badge {
+  background-color: var(--paper-light);
+  color: var(--seal-red);
+}
+
+/* ----------------------------------------------------------------
+   首屏：直書題字、朱泥方章與茶席靜物
+   ---------------------------------------------------------------- */
+.hero {
+  padding-block: clamp(3rem, 7vw, 5.5rem) clamp(3.5rem, 8vw, 6rem);
+  border-bottom: 1px solid var(--rule);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) auto minmax(0, 1.15fr);
+  gap: clamp(2rem, 4.5vw, 4rem);
+  align-items: center;
+}
+
+.hero-season {
+  margin: 0 0 1.4rem;
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  color: var(--tea-umber);
+  letter-spacing: 0.14em;
+}
+
+.hero-lead {
+  margin: 0 0 2rem;
+  max-width: 24em;
+  font-size: 1.02rem;
+  line-height: 2;
+  color: var(--ink);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-bottom: 2.5rem;
+}
+
+.hero-notes {
+  margin: 0;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--rule);
+  display: grid;
+  gap: 0.9rem;
+}
+
+.hero-notes dt {
+  font-size: 0.8rem;
+  color: var(--tea-umber);
+  letter-spacing: 0.12em;
+  margin-bottom: 0.15rem;
+}
+
+.hero-notes dd {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--ink);
+}
+
+/* 直書標題框 */
+.hero-title-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-inline: clamp(0.5rem, 1.5vw, 1.5rem);
+}
+
+.vertical-title-frame {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.1rem;
+  padding-block: 1.5rem;
+  padding-inline: 1.8rem;
+  border-inline: 1px solid var(--rule-soft);
+}
+
+.vertical-title {
+  margin: 0;
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  font-family: var(--font-display);
+  font-size: clamp(2.55rem, 4.4vw, 3.65rem);
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.seal-stamp {
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  padding: 6px 7px;
+  border: 2px solid var(--seal-red);
+  color: var(--seal-red);
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: 0.06em;
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  transform: rotate(-1.5deg);
+  border-radius: 2px;
+  background-color: rgba(142, 53, 42, 0.04);
+}
+
+.hero-colophon {
+  margin: 1rem 0 0;
+  text-align: center;
+  font-size: 0.84rem;
+  line-height: 1.7;
+  color: var(--tea-umber);
+  letter-spacing: 0.1em;
+}
+
+/* 標本角標框 */
+.hero-figure {
+  margin: 0;
+}
+
+.specimen-frame {
+  position: relative;
+  padding: 12px;
+  background-color: var(--paper-light);
+  border: 1px solid var(--rule);
+}
+
+.specimen-frame img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  filter: sepia(0.06) contrast(0.98);
+}
+
+.hero-figure .specimen-frame img {
+  aspect-ratio: 16 / 10;
+}
+
+.corner-mark {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+  border-color: var(--ink);
+  border-style: solid;
+  border-width: 0;
+}
+
+.corner-mark.tl {
+  top: -1px;
+  left: -1px;
+  border-top-width: 2px;
+  border-left-width: 2px;
+}
+
+.corner-mark.tr {
+  top: -1px;
+  right: -1px;
+  border-top-width: 2px;
+  border-right-width: 2px;
+}
+
+.corner-mark.bl {
+  bottom: -1px;
+  left: -1px;
+  border-bottom-width: 2px;
+  border-left-width: 2px;
+}
+
+.corner-mark.br {
+  bottom: -1px;
+  right: -1px;
+  border-bottom-width: 2px;
+  border-right-width: 2px;
+}
+
+.hero-figure figcaption {
+  margin-top: 0.7rem;
+  font-size: 0.84rem;
+  color: var(--tea-umber);
+  letter-spacing: 0.05em;
+  text-align: right;
+}
+
+/* 首屏單一進場節奏 */
+@keyframes settleIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reveal-hero {
+  animation: settleIn 780ms var(--ease-calm) both;
+}
+
+.reveal-hero-delay-1 {
+  animation-delay: 110ms;
+}
+
+.reveal-hero-delay-2 {
+  animation-delay: 220ms;
+}
+
+/* ----------------------------------------------------------------
+   區塊共用標題列
+   ---------------------------------------------------------------- */
+.section {
+  padding-block: clamp(4rem, 8vw, 6.5rem);
+  border-bottom: 1px solid var(--rule);
+}
+
+.section-heading-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+  padding-bottom: 1.25rem;
+  margin-bottom: clamp(2rem, 4vw, 3.2rem);
+  border-bottom: 1px solid var(--ink);
+}
+
+.section-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3vw, 2.35rem);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  line-height: 1.25;
+}
+
+.section-note {
+  margin: 0;
+  font-size: 0.94rem;
+  color: var(--tea-umber);
+  letter-spacing: 0.04em;
+}
+
+/* ----------------------------------------------------------------
+   品牌故事與四道工序
+   ---------------------------------------------------------------- */
+.story-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.35fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+}
+
+.artisan-quote {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.22rem, 2vw, 1.48rem);
+  font-weight: 500;
+  line-height: 1.9;
+  color: var(--ink);
+}
+
+.quote-attrib {
+  margin: 1.15rem 0 0;
+  font-size: 0.9rem;
+  color: var(--tea-umber);
+}
+
+.folio-rule {
+  width: 48px;
+  height: 1px;
+  background-color: var(--seal-red);
+  margin-block: 1.6rem 1.2rem;
+}
+
+.folio-meta {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--tea-umber);
+  line-height: 1.85;
+}
+
+.story-body-col p {
+  margin: 0 0 1.45rem;
+  max-width: 39em;
+  font-size: 1rem;
+  line-height: 1.95;
+  color: var(--ink);
+}
+
+.story-body-col p:last-child {
+  margin-bottom: 0;
+}
+
+/* 四道製茶工序（真實順序） */
+.process-strip {
+  margin-top: clamp(3rem, 5vw, 4.5rem);
+  padding-top: 2.2rem;
+  border-top: 1px solid var(--rule);
+}
+
+.subsection-title {
+  margin: 0 0 1.6rem;
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--tea-umber);
+}
+
+.process-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  border-top: 1px solid var(--rule);
+  border-left: 1px solid var(--rule);
+}
+
+.process-item {
+  padding: 1.5rem 1.35rem;
+  border-right: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  background-color: rgba(239, 233, 217, 0.42);
+}
+
+.process-num {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--seal-red);
+  margin-bottom: 0.55rem;
+  line-height: 1;
+}
+
+.process-name {
+  margin: 0 0 0.55rem;
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.process-desc {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.8;
+  color: var(--tea-umber);
+}
+
+/* ----------------------------------------------------------------
+   三款茶樣冊（標本帳頁，不用 SaaS 圓角卡）
+   ---------------------------------------------------------------- */
+.teas-section {
+  background-color: rgba(239, 233, 217, 0.34);
+}
+
+.ledger-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.tea-specimen {
+  display: grid;
+  grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+  gap: clamp(1.75rem, 4vw, 3.75rem);
+  padding-block: clamp(2.4rem, 4.5vw, 3.5rem);
+  border-bottom: 1px solid var(--rule);
+  align-items: start;
+}
+
+.tea-specimen:first-child {
+  padding-top: 0.5rem;
+}
+
+.tea-specimen:last-child {
+  border-bottom: 0;
+  padding-bottom: 0.5rem;
+}
+
+.specimen-media {
+  position: relative;
+}
+
+.specimen-media .specimen-frame img {
+  aspect-ratio: 1 / 1;
+}
+
+.batch-seal {
+  position: absolute;
+  top: 22px;
+  right: 22px;
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  padding: 0.45rem 0.28rem;
+  background-color: rgba(239, 233, 217, 0.92);
+  border: 1px solid var(--seal-red);
+  color: var(--seal-red);
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  line-height: 1.25;
+}
+
+.specimen-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  margin-bottom: 1.15rem;
+}
+
+.tea-origin {
+  margin: 0 0 0.35rem;
+  font-size: 0.9rem;
+  color: var(--tea-umber);
+  letter-spacing: 0.06em;
+}
+
+.tea-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 2.5vw, 1.9rem);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1.3;
+}
+
+.tea-price-block {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.tea-price {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+.tea-weight {
+  font-size: 0.84rem;
+  color: var(--tea-umber);
+}
+
+.tea-desc {
+  margin: 0 0 1.65rem;
+  max-width: 40em;
+  font-size: 0.98rem;
+  line-height: 1.9;
+}
+
+/* 茶湯色票與發酵/焙火刻度 */
+.specimen-specs {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1.5rem 2.75rem;
+  padding-block: 1.25rem;
+  border-top: 1px solid var(--rule-soft);
+  border-bottom: 1px solid var(--rule-soft);
+  align-items: center;
+}
+
+.swatch-label {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--tea-umber);
+  letter-spacing: 0.1em;
+  margin-bottom: 0.45rem;
+}
+
+.swatch-row {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.swatch-chip {
+  display: inline-block;
+  width: 34px;
+  height: 22px;
+  border: 1px solid rgba(47, 36, 29, 0.25);
+  border-radius: 1px;
+}
+
+.swatch-name {
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  font-weight: 500;
+}
+
+.gauge-group {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.gauge-row {
+  display: grid;
+  grid-template-columns: 3.6rem auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.gauge-label {
+  font-size: 0.84rem;
+  color: var(--tea-umber);
+}
+
+.gauge-bars {
+  display: inline-flex;
+  gap: 5px;
+}
+
+.tick {
+  width: 18px;
+  height: 7px;
+  background-color: rgba(47, 36, 29, 0.12);
+  border-radius: 1px;
+}
+
+.tick.is-on {
+  background-color: var(--ink);
+}
+
+.gauge-value {
+  font-size: 0.86rem;
+  color: var(--ink);
+}
+
+/* 沖泡建議欄 */
+.brew-guide {
+  margin: 1.25rem 0 1.75rem;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, auto));
+  justify-content: start;
+  gap: 1rem 2.25rem;
+}
+
+.brew-guide dt {
+  font-size: 0.8rem;
+  color: var(--tea-umber);
+  letter-spacing: 0.1em;
+  margin-bottom: 0.2rem;
+}
+
+.brew-guide dd {
+  margin: 0;
+  font-size: 0.94rem;
+  color: var(--ink);
+}
+
+.specimen-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.4rem;
+}
+
+/* ----------------------------------------------------------------
+   產地風土圖：古輿圖台灣 SVG + 右側茶帖
+   ---------------------------------------------------------------- */
+.terroir-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: start;
+}
+
+.atlas-frame {
+  background-color: var(--paper-light);
+  border: 1px solid var(--rule);
+  padding: 12px;
+}
+
+.atlas-inner {
+  border: 1px solid rgba(74, 92, 82, 0.45);
+  padding: 1rem 1.15rem 0.9rem;
+  background-color: #ebe5d3;
+}
+
+.atlas-caption-top {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-display);
+  font-size: 0.86rem;
+  color: var(--valley-sage);
+  letter-spacing: 0.1em;
+  margin-bottom: 0.5rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid rgba(74, 92, 82, 0.25);
+}
+
+.taiwan-map {
+  width: 100%;
+  max-width: 410px;
+  margin-inline: auto;
+  display: block;
+}
+
+.map-pin {
+  cursor: pointer;
+}
+
+.map-pin:focus {
+  outline: none;
+}
+
+.map-pin:focus-visible .pin-ring {
+  stroke: var(--seal-red);
+  stroke-width: 2.5;
+  r: 14;
+}
+
+.pin-ring {
+  fill: rgba(235, 229, 211, 0.8);
+  stroke: var(--valley-sage);
+  stroke-width: 1.4;
+  transition: stroke 180ms ease, r 180ms ease, fill 180ms ease;
+}
+
+.pin-core {
+  fill: var(--valley-sage);
+  transition: fill 180ms ease;
+}
+
+.pin-label {
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  font-weight: 600;
+  fill: var(--ink);
+  transition: fill 180ms ease;
+}
+
+.pin-sub {
+  font-size: 10px;
+  fill: var(--tea-umber);
+}
+
+.map-pin:hover .pin-ring,
+.map-pin.is-active .pin-ring {
+  stroke: var(--seal-red);
+  stroke-width: 1.8;
+  fill: rgba(142, 53, 42, 0.14);
+}
+
+.map-pin:hover .pin-core,
+.map-pin.is-active .pin-core {
+  fill: var(--seal-red);
+}
+
+.map-pin.is-active .pin-label {
+  fill: var(--seal-red);
+}
+
+.atlas-footnote {
+  margin: 0.5rem 0 0;
+  font-size: 0.78rem;
+  color: var(--tea-umber);
+  text-align: right;
+}
+
+/* 右側山頭履歷茶帖 */
+.region-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 1.75rem;
+}
+
+.region-tab {
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  padding: 0.65rem 1.1rem;
+  margin-bottom: -1px;
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  color: var(--tea-umber);
+  cursor: pointer;
+  transition: color 180ms ease, border-color 180ms ease;
+}
+
+.region-tab:hover {
+  color: var(--ink);
+}
+
+.region-tab.is-active {
+  color: var(--seal-red);
+  font-weight: 600;
+  border-bottom-color: var(--seal-red);
+}
+
+.dossier-card {
+  background-color: var(--paper-light);
+  border: 1px solid var(--rule);
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.dossier-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding-bottom: 1.15rem;
+  margin-bottom: 1.35rem;
+  border-bottom: 1px solid var(--rule-soft);
+}
+
+.dossier-county {
+  margin: 0 0 0.25rem;
+  font-size: 0.88rem;
+  color: var(--valley-sage);
+  letter-spacing: 0.08em;
+}
+
+.dossier-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+.dossier-elev {
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  color: var(--seal-red);
+  white-space: nowrap;
+}
+
+.dossier-desc {
+  margin: 0 0 1.6rem;
+  font-size: 0.97rem;
+  line-height: 1.9;
+}
+
+.dossier-facts {
+  margin: 0 0 1.9rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1rem 1.75rem;
+  padding-block: 1.25rem;
+  border-top: 1px solid var(--rule-soft);
+  border-bottom: 1px solid var(--rule-soft);
+}
+
+.dossier-facts dt {
+  font-size: 0.8rem;
+  color: var(--tea-umber);
+  letter-spacing: 0.1em;
+  margin-bottom: 0.2rem;
+}
+
+.dossier-facts dd {
+  margin: 0;
+  font-size: 0.93rem;
+  color: var(--ink);
+}
+
+.dossier-pairing {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem 1.5rem;
+}
+
+.pairing-label {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--tea-umber);
+  letter-spacing: 0.1em;
+}
+
+.pairing-name {
+  margin: 0.15rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 600;
+}
+
+/* ----------------------------------------------------------------
+   深褐壓底收尾區
+   ---------------------------------------------------------------- */
+.closing-section {
+  background-color: var(--ink);
+  color: var(--paper);
+  border-bottom: 0;
+}
+
+.closing-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.75fr);
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+}
+
+.closing-title {
+  margin: 0 0 1.1rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 2.8vw, 2.2rem);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  line-height: 1.4;
+  color: var(--paper-light);
+}
+
+.closing-desc {
+  margin: 0 0 1.6rem;
+  max-width: 36em;
+  font-size: 0.98rem;
+  line-height: 1.9;
+  color: rgba(230, 222, 200, 0.86);
+}
+
+.closing-price-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.75rem 1.25rem;
+}
+
+.closing-price {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  color: var(--paper-light);
+}
+
+.closing-meta {
+  font-size: 0.9rem;
+  color: rgba(230, 222, 200, 0.75);
+}
+
+.closing-action-box {
+  border-left: 1px solid rgba(230, 222, 200, 0.24);
+  padding-left: clamp(1.5rem, 3.5vw, 2.75rem);
+  display: grid;
+  gap: 0.85rem;
+}
+
+.closing-box-note {
+  margin: 0 0 0.4rem;
+  font-size: 0.9rem;
+  color: rgba(230, 222, 200, 0.78);
+}
+
+/* ----------------------------------------------------------------
+   頁尾
+   ---------------------------------------------------------------- */
+.site-footer {
+  background-color: #241b15;
+  color: rgba(230, 222, 200, 0.76);
+  padding-block: 2.2rem;
+  border-top: 1px solid rgba(230, 222, 200, 0.12);
+  font-size: 0.88rem;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.25rem 2rem;
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.site-footer .brand-seal-mini {
+  border-color: rgba(230, 222, 200, 0.48);
+  color: var(--paper);
+}
+
+.footer-name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--paper);
+  letter-spacing: 0.12em;
+}
+
+.footer-address {
+  margin: 0.15rem 0 0;
+  font-size: 0.84rem;
+}
+
+.footer-meta p {
+  margin: 0.15rem 0;
+  text-align: right;
+}
+
+.footer-meta a {
+  color: var(--paper);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ----------------------------------------------------------------
+   側滑訂購抽屜
+   ---------------------------------------------------------------- */
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background-color: rgba(31, 23, 18, 0.56);
+}
+
+.order-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 100;
+  width: min(100vw, 460px);
+  background-color: var(--paper-light);
+  border-left: 1px solid var(--ink);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  animation: slideDrawer 240ms var(--ease-calm) both;
+}
+
+@keyframes slideDrawer {
+  from {
+    transform: translateX(24px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.drawer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--rule);
+  position: sticky;
+  top: 0;
+  background-color: var(--paper-light);
+  z-index: 2;
+}
+
+.drawer-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.32rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+.drawer-close {
+  background: transparent;
+  border: 1px solid var(--rule);
+  padding: 0.35rem 0.75rem;
+  font-size: 0.86rem;
+  cursor: pointer;
+  border-radius: 2px;
+}
+
+.drawer-close:hover {
+  border-color: var(--ink);
+}
+
+.drawer-body {
+  padding: 1.4rem 1.5rem 2.2rem;
+}
+
+.drawer-intro {
+  margin: 0 0 1.25rem;
+  font-size: 0.9rem;
+  color: var(--tea-umber);
+  line-height: 1.75;
+}
+
+.order-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--rule);
+}
+
+.order-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.75rem 1rem;
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--rule-soft);
+  align-items: center;
+}
+
+.order-item-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 600;
+}
+
+.order-item-sub {
+  margin: 0.15rem 0 0;
+  font-size: 0.84rem;
+  color: var(--tea-umber);
+}
+
+.qty-control {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--rule);
+  background-color: var(--paper);
+}
+
+.qty-btn {
+  width: 30px;
+  height: 30px;
+  border: 0;
+  background: transparent;
+  font-size: 1rem;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.qty-btn:hover {
+  background-color: rgba(47, 36, 29, 0.08);
+}
+
+.qty-val {
+  min-width: 28px;
+  text-align: center;
+  font-size: 0.92rem;
+}
+
+.order-summary {
+  padding-block: 1.15rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid var(--ink);
+  display: grid;
+  gap: 0.4rem;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.92rem;
+  color: var(--tea-umber);
+}
+
+.summary-total {
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  font-weight: 600;
+  color: var(--ink);
+  padding-top: 0.35rem;
+}
+
+.order-form {
+  display: grid;
+  gap: 1rem;
+}
+
+.form-field {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.form-field label {
+  font-size: 0.86rem;
+  color: var(--tea-umber);
+}
+
+.form-field input,
+.form-field textarea {
+  width: 100%;
+  padding: 0.62rem 0.75rem;
+  background-color: #f6f2e7;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  font-size: 0.95rem;
+}
+
+.form-field input:focus,
+.form-field textarea:focus {
+  border-color: var(--ink);
+}
+
+.form-error {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--seal-red);
+}
+
+/* 送出確認畫面 */
+.drawer-confirm {
+  text-align: center;
+  padding-top: 2.5rem;
+}
+
+.confirm-seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border: 2px solid var(--seal-red);
+  color: var(--seal-red);
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin-bottom: 1.15rem;
+  transform: rotate(-2deg);
+}
+
+.confirm-title {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+}
+
+.confirm-copy {
+  margin: 0 auto 1.4rem;
+  max-width: 24em;
+  font-size: 0.94rem;
+  color: var(--tea-umber);
+}
+
+.confirm-receipt {
+  text-align: left;
+  background-color: var(--paper);
+  border: 1px solid var(--rule);
+  padding: 1rem 1.1rem;
+  margin-bottom: 1.25rem;
+  font-size: 0.9rem;
+  line-height: 1.85;
+}
+
+.confirm-disclaimer {
+  margin: 0 0 1.4rem;
+  font-size: 0.8rem;
+  color: var(--tea-umber);
+}
+
+/* ----------------------------------------------------------------
+   響應式調整
+   ---------------------------------------------------------------- */
+@media (max-width: 980px) {
+  .hero-grid {
+    grid-template-columns: 1fr auto;
+    align-items: start;
+  }
+
+  .hero-figure {
+    grid-column: 1 / -1;
+  }
+
+  .process-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tea-specimen {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+
+  .specimen-media {
+    max-width: 380px;
+  }
+
+  .terroir-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .closing-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .closing-action-box {
+    border-left: 0;
+    border-top: 1px solid rgba(230, 222, 200, 0.24);
+    padding-left: 0;
+    padding-top: 1.5rem;
+    max-width: 340px;
+  }
+}
+
+@media (max-width: 680px) {
+  .header-inner {
+    flex-wrap: wrap;
+    padding-block: 0.65rem;
+  }
+
+  .site-nav {
+    width: 100%;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-top: 0.4rem;
+    border-top: 1px solid var(--rule-soft);
+  }
+
+  .site-nav a {
+    font-size: 0.88rem;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-title-col {
+    order: -1;
+    padding-inline: 0;
+    align-items: flex-start;
+  }
+
+  .vertical-title-frame {
+    flex-direction: row;
+    align-items: flex-end;
+    border-inline: 0;
+    border-bottom: 1px solid var(--rule);
+    padding: 0 0 1rem;
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .vertical-title {
+    writing-mode: horizontal-tb;
+    letter-spacing: 0.16em;
+    font-size: clamp(2rem, 9vw, 2.75rem);
+  }
+
+  .hero-colophon {
+    text-align: left;
+  }
+
+  .story-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .process-list {
+    grid-template-columns: 1fr;
+  }
+
+  .specimen-specs {
+    grid-template-columns: 1fr;
+    gap: 1.1rem;
+  }
+
+  .brew-guide {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem 1.25rem;
+  }
+
+  .dossier-facts {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-meta p {
+    text-align: left;
+  }
+}
+
+/* 尊重動態減少偏好 */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal-hero,
+  .order-drawer {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" width="640" height="640" role="img" aria-labelledby="shanlinxi-title">
+  <title id="shanlinxi-title">杉林溪龍鳳峽高冷烏龍茶乾與金綠茶湯標本圖</title>
+  <defs>
+    <radialGradient id="paperBg1" cx="45%" cy="40%" r="72%">
+      <stop offset="0%" stop-color="#F1ECE0"/>
+      <stop offset="70%" stop-color="#E6DEC8"/>
+      <stop offset="100%" stop-color="#D8CEB4"/>
+    </radialGradient>
+    <!-- 青白瓷審茶碗 -->
+    <radialGradient id="bowlRim1" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#F8F6F0"/>
+      <stop offset="72%" stop-color="#E4E6DC"/>
+      <stop offset="100%" stop-color="#C2C7BA"/>
+    </radialGradient>
+    <radialGradient id="liquor1" cx="42%" cy="38%" r="60%">
+      <stop offset="0%" stop-color="#E2DF8E"/>
+      <stop offset="58%" stop-color="#C7C46A"/>
+      <stop offset="100%" stop-color="#A6A349"/>
+    </radialGradient>
+    <filter id="drop1" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+  </defs>
+
+  <rect width="640" height="640" fill="url(#paperBg1)"/>
+
+  <!-- 標本製圖淡格線 -->
+  <g stroke="#4A5C52" stroke-opacity="0.13" stroke-width="0.8">
+    <line x1="48" y1="320" x2="592" y2="320" stroke-dasharray="4 6"/>
+    <line x1="320" y1="48" x2="320" y2="592" stroke-dasharray="4 6"/>
+    <circle cx="320" cy="320" r="228" fill="none" stroke-opacity="0.12"/>
+  </g>
+
+  <!-- 遠景淡山雲紋 -->
+  <path d="M52,516 Q170,468 290,492 T588,468" fill="none" stroke="#4A5C52" stroke-opacity="0.2" stroke-width="1"/>
+  <path d="M52,534 Q210,498 350,520 T588,496" fill="none" stroke="#4A5C52" stroke-opacity="0.12" stroke-width="1"/>
+
+  <!-- 柔和投影 -->
+  <ellipse cx="378" cy="284" rx="124" ry="120" fill="#2F241D" opacity="0.13" filter="url(#drop1)"/>
+  <ellipse cx="212" cy="410" rx="108" ry="62" fill="#2F241D" opacity="0.12" filter="url(#drop1)"/>
+
+  <!-- 俯視青白瓷品飲碗（淡金綠茶湯） -->
+  <g transform="translate(370, 266)">
+    <!-- 碗體外圈 -->
+    <circle cx="0" cy="0" r="126" fill="url(#bowlRim1)" stroke="#8B9184" stroke-width="1.4"/>
+    <circle cx="0" cy="0" r="113" fill="#EAECE3" stroke="#C5CABE" stroke-width="1"/>
+    <!-- 淡金綠茶湯 -->
+    <circle cx="0" cy="0" r="105" fill="url(#liquor1)"/>
+    <!-- 茶湯內圈折射 -->
+    <circle cx="0" cy="0" r="88" fill="none" stroke="#ECEAA8" stroke-width="1.5" stroke-opacity="0.45"/>
+    <path d="M-66,-38 A76,76 0 0,1 26,-70" fill="none" stroke="#FAF8DC" stroke-width="5" stroke-linecap="round" opacity="0.52"/>
+    <path d="M-44,58 A72,72 0 0,0 60,36" fill="none" stroke="#9B9A3F" stroke-width="2" stroke-linecap="round" opacity="0.32"/>
+    <!-- 碗底沉葉意象（極淡） -->
+    <path d="M-18,16 C-8,0 16,-4 28,10 C12,24 -4,26 -18,16 Z" fill="#6F7D3A" opacity="0.22"/>
+    <path d="M-8,28 C6,18 24,24 32,38 C16,42 2,38 -8,28 Z" fill="#6F7D3A" opacity="0.16"/>
+  </g>
+
+  <!-- 細緻竹茶則（斜放於左下） -->
+  <g transform="translate(106, 264) rotate(-42)">
+    <path d="M-10,0 C20,-18 128,-22 188,-10 C204,-6 212,0 212,4 C212,10 198,16 184,18 C124,24 22,20 -10,10 Z" fill="#CFB787" stroke="#7A603B" stroke-width="1.3"/>
+    <path d="M8,2 C54,-8 134,-10 182,-2" fill="none" stroke="#EDE0C2" stroke-width="1.6" opacity="0.65"/>
+    <path d="M22,12 C74,16 138,14 180,10" fill="none" stroke="#8C7148" stroke-width="1" opacity="0.55"/>
+  </g>
+
+  <!-- 一撮緊結半球型高冷烏龍乾茶葉 -->
+  <g transform="translate(210, 404)">
+    <!-- 底層暗影粒 -->
+    <g fill="#2B3624" stroke="#1C2418" stroke-width="0.9">
+      <circle cx="-62" cy="14" r="14"/>
+      <circle cx="-38" cy="24" r="16"/>
+      <circle cx="-10" cy="30" r="17"/>
+      <circle cx="22" cy="26" r="15"/>
+      <circle cx="48" cy="14" r="14"/>
+      <circle cx="-48" cy="-8" r="15"/>
+      <circle cx="62" cy="2" r="12"/>
+    </g>
+    <!-- 中層墨綠茶球 -->
+    <g fill="#3E4E34" stroke="#222C1D" stroke-width="0.9">
+      <circle cx="-44" cy="2" r="16"/>
+      <circle cx="-18" cy="12" r="18"/>
+      <circle cx="14" cy="10" r="17"/>
+      <circle cx="40" cy="-2" r="15"/>
+      <circle cx="-24" cy="-16" r="14"/>
+      <circle cx="4" cy="-18" r="15"/>
+      <circle cx="28" cy="-22" r="13"/>
+    </g>
+    <!-- 葉褶與自然光澤 -->
+    <g fill="none" stroke="#7E9368" stroke-width="1.6" stroke-linecap="round" opacity="0.68">
+      <path d="M-50,-2 C-44,-8 -36,-6 -34,2"/>
+      <path d="M-26,6 C-18,0 -8,4 -6,12"/>
+      <path d="M6,6 C14,0 24,2 24,10"/>
+      <path d="M34,-8 C42,-12 48,-8 48,-2"/>
+      <path d="M-28,-22 C-20,-26 -14,-22 -14,-16"/>
+      <path d="M-2,-24 C6,-28 14,-24 12,-16"/>
+    </g>
+    <!-- 散落外圍單顆茶球 -->
+    <g fill="#425337" stroke="#222C1D" stroke-width="0.8">
+      <ellipse cx="94" cy="36" rx="10" ry="8" transform="rotate(24 94 36)"/>
+      <ellipse cx="-92" cy="-18" rx="9" ry="7" transform="rotate(-18 -92 -18)"/>
+      <ellipse cx="76" cy="-34" rx="8" ry="6.5" transform="rotate(35 76 -34)"/>
+    </g>
+  </g>
+
+  <!-- 舒展一心二葉標本線描（右下角淡雅） -->
+  <g transform="translate(464, 480) rotate(-18)" fill="#4A5C52" fill-opacity="0.16" stroke="#4A5C52" stroke-opacity="0.55" stroke-width="1.1">
+    <path d="M0,48 Q8,18 6,-12" fill="none"/>
+    <path d="M6,-8 C-4,-28 -2,-44 8,-52 C16,-40 16,-22 6,-8 Z"/>
+    <path d="M5,16 C-22,2 -36,-16 -38,-36 C-16,-32 2,-12 5,16 Z"/>
+    <path d="M7,22 C34,8 52,-6 62,-26 C38,-26 18,-6 7,22 Z"/>
+    <!-- 葉脈 -->
+    <path d="M5,16 Q-16,-4 -32,-28" fill="none" stroke-opacity="0.35" stroke-width="0.8"/>
+    <path d="M7,22 Q28,4 52,-18" fill="none" stroke-opacity="0.35" stroke-width="0.8"/>
+  </g>
+
+  <!-- 標本紙框與刻度 -->
+  <rect x="24" y="24" width="592" height="592" fill="none" stroke="#2F241D" stroke-opacity="0.22" stroke-width="1"/>
+  <g stroke="#2F241D" stroke-opacity="0.35" stroke-width="0.9">
+    <line x1="60" y1="576" x2="180" y2="576"/>
+    <line x1="60" y1="570" x2="60" y2="582"/>
+    <line x1="120" y1="572" x2="120" y2="580"/>
+    <line x1="180" y1="570" x2="180" y2="582"/>
+  </g>
+</svg>
